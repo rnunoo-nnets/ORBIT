@@ -23,5 +23,6 @@ USER orbit
 ENV ORBIT_DB=/srv/orbit/state/orbit_demo.sqlite
 WORKDIR /srv/orbit/backend
 EXPOSE 8000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:%s/api/health' % __import__('os').environ.get('PORT','8000'))"
+# PORT is set by most hosts. Set ORBIT_HOST=:: where IPv6 private networking is needed (e.g. Railway).
+CMD ["sh", "-c", "exec uvicorn app.main:app --host ${ORBIT_HOST:-0.0.0.0} --port ${PORT:-8000} --workers 1"]
