@@ -1,0 +1,9 @@
+.venv
+frontend/node_modules
+frontend/.next
+data/raw/lodes
+data/raw/acs
+data/raw/census/*.zip
+data/raw/fdic_sod.json
+artifacts/graph
+artifacts/orbit_demo.sqlite
