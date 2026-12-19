@@ -9,3 +9,4 @@ frontend/.next/
 frontend/test-results/
 frontend/playwright-report/
 .env
+frontend/tsconfig.tsbuildinfo
