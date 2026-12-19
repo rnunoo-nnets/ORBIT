@@ -6,4 +6,4 @@ data/raw/acs
 data/raw/census/*.zip
 data/raw/fdic_sod.json
 artifacts/graph
-artifacts/orbit_demo.sqlite
+artifacts/nexus_demo.sqlite

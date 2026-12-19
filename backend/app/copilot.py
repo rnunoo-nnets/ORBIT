@@ -1,4 +1,4 @@
-"""ORBIT Copilot: deterministic, data-grounded query assistant (no LLM is connected in this deployment).
+"""NEXUS Copilot: deterministic, data-grounded query assistant (no LLM is connected in this deployment).
 
 It maps a question onto a fixed set of read-only backend capabilities (profiles, forecasts, solver runs with capped limits,
 scenario comparisons, metrics, sources). It never executes arbitrary SQL/code and never saves or changes scenarios.
@@ -93,7 +93,7 @@ def answer(question: str, context: dict | None = None):
         tools.append("get_latest_optimization")
         j = jobs.latest()
         if not j:
-            return {"answer": "No optimization has been run in this session yet. Run one in ORBIT Optimize or ask e.g. 'Where should <bank> open five branches with a $15M budget?'", "tools": tools}
+            return {"answer": "No optimization has been run in this session yet. Run one in NEXUS Optimize or ask e.g. 'Where should <bank> open five branches with a $15M budget?'", "tools": tools}
         r = j["result"]
         return {"answer": f"Latest run ({j['job_id']}, {r['result_class']}, HiGHS status '{r['solver']['status']}'): binding constraints = {', '.join(r.get('binding_constraints') or ['none'])}.",
                 "tools": tools, "data": {"job_id": j["job_id"]}}
@@ -124,13 +124,13 @@ def answer(question: str, context: dict | None = None):
              "budget_k": budget, "time_limit_s": 30, "n_candidates": 25}
         job = jobs.submit(p)
         return {"answer": f"Started optimization job {job['job_id']} for cert {cert} in counties {', '.join(p['counties'])}: up to {nopen} openings, budget {_money(budget)}, no closures, "
-                          "choice-based MILP (HiGHS). Open ORBIT Optimize or ask 'which constraints bind' once it finishes.", "tools": tools, "data": {"job_id": job["job_id"]}}
+                          "choice-based MILP (HiGHS). Open NEXUS Optimize or ask 'which constraints bind' once it finishes.", "tools": tools, "data": {"job_id": job["job_id"]}}
     if "cannibal" in ql:
         tools.append("get_scenario_result")
         from .scenarios import latest_result
         r = latest_result(context.get("scenario_id"))
         if not r:
-            return {"answer": "Simulate a scenario in ORBIT Twin first; I report cannibalization from its modeled allocation.", "tools": tools}
+            return {"answer": "Simulate a scenario in NEXUS Twin first; I report cannibalization from its modeled allocation.", "tools": tools}
         ch = [c for c in r["focal_branch_changes"] if c["change_k"] < 0 and not c["closed"]][:5]
         a = r["allocation"]
         txt = (f"Modeled same-bank redistribution {_money(a['same_bank_redistribution_k'])}; gross proposed-site deposits {_money(a['gross_new_site_deposits_k'])}; "
@@ -149,10 +149,10 @@ def answer(question: str, context: dict | None = None):
                 g = json.loads(p.read_text())["existing_branch"]["test_oot"]["overall"]["wape"]
                 rows.append(f"gnn_{kind}: WAPE {g:.3f}")
         return {"answer": "Out-of-time test (origin 2021, labels 2022-2026, existing branches, end-to-end with trailing market growth): " + "; ".join(rows)
-                + ". See ORBIT Monitor for horizons, spatial holdout, coverage and ablations.", "tools": tools}
+                + ". See NEXUS Monitor for horizons, spatial holdout, coverage and ablations.", "tools": tools}
     if any(w in ql for w in ("source", "data", "vintage", "fdic", "census")):
         tools.append("list_data_sources")
         return {"answer": "Sources: " + "; ".join(f"{s['name']} ({s['vintage']})" for s in st.sources), "tools": tools}
-    return {"answer": "I can answer with ORBIT data about: a cell (paste an H3 id), a branch ('branch 12345'), where a bank should open N branches within a budget, "
+    return {"answer": "I can answer with NEXUS data about: a cell (paste an H3 id), a branch ('branch 12345'), where a bank should open N branches within a budget, "
                       "cannibalization in the latest Twin scenario, the effect of a budget cut on the latest optimization, binding constraints, model metrics and data sources.",
             "tools": tools}

@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Wordmark, Logo } from "@/components/Logo";
 
 const MODULES = [
-  { name: "ORBIT Geo", body: "H3 resolution-9 market intelligence: population, income, employment, business activity, branch density, observed deposits and modeled demand on one map." },
-  { name: "ORBIT Predict", body: "Graph-neural H3 embeddings and benchmarked forecasters for 1-5 year branch deposits and candidate-site potential, with calibrated intervals and SHAP explanations." },
-  { name: "ORBIT Optimize", body: "Mixed-integer network optimization (HiGHS) for openings, closures, relocations and formats under budget, coverage, separation and capacity constraints." },
-  { name: "ORBIT Twin", body: "A versioned digital twin of the branch network. Propose openings, closures, relocations or competitor entry and re-run the demand allocation." },
-  { name: "ORBIT Monitor", body: "Holdout metrics by method, horizon and geography; interval coverage; ablations; data vintages and freshness; graph inventory." },
-  { name: "ORBIT Copilot", body: "Ask questions in plain language. Answers are grounded in ORBIT's data, forecasts, solver results and scenarios, with the tools used listed." },
+  { name: "NEXUS Geo", body: "H3 resolution-9 market intelligence: population, income, employment, business activity, branch density, observed deposits and modeled demand on one map." },
+  { name: "NEXUS Predict", body: "Graph-neural H3 embeddings and benchmarked forecasters for 1-5 year branch deposits and candidate-site potential, with calibrated intervals and SHAP explanations." },
+  { name: "NEXUS Optimize", body: "Mixed-integer network optimization (HiGHS) for openings, closures, relocations and formats under budget, coverage, separation and capacity constraints." },
+  { name: "NEXUS Twin", body: "A versioned digital twin of the branch network. Propose openings, closures, relocations or competitor entry and re-run the demand allocation." },
+  { name: "NEXUS Monitor", body: "Holdout metrics by method, horizon and geography; interval coverage; ablations; data vintages and freshness; graph inventory." },
+  { name: "NEXUS Copilot", body: "Ask questions in plain language. Answers are grounded in NEXUS's data, forecasts, solver results and scenarios, with the tools used listed." },
 ];
 
 const USES = [
@@ -39,10 +39,10 @@ export default function Home() {
              style={{ background: "radial-gradient(60% 60% at 70% 20%, rgba(79,140,255,.25), transparent 60%), radial-gradient(40% 50% at 20% 80%, rgba(20,184,166,.18), transparent 60%)" }} />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
           <div>
-            <p className="label mb-4 text-orbit-teal">Operational &amp; Real-Time Branch Intelligence Twin</p>
+            <p className="label mb-4 text-nexus-teal">Network and Experience Unified Simulation</p>
             <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">Intelligence for every location.<br />Strategy for every network.</h1>
             <p className="mt-5 max-w-xl text-ink-300">
-              ORBIT combines FDIC branch deposits, Census and LEHD data on a hexagonal H3 grid with graph neural networks, spatial interaction modeling
+              NEXUS combines FDIC branch deposits, Census and LEHD data on a hexagonal H3 grid with graph neural networks, spatial interaction modeling
               and mixed-integer optimization to help financial institutions decide where to open, close, relocate or reformat branches.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -50,7 +50,7 @@ export default function Home() {
               <Link href="/methodology" className="btn-ghost px-5 py-2.5 text-base">Read the methodology</Link>
             </div>
             <p className="mt-6 max-w-xl rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-200">
-              Research prototype. ORBIT is an independent NNETS LLC product built only on public data. It is not affiliated with or endorsed by any bank.
+              Research prototype. NEXUS is an independent NNETS LLC product built only on public data. It is not affiliated with or endorsed by any bank.
               The live demo covers the Chicago metro (13 Illinois and Indiana counties). Forecasts and simulations are decision support, not approved investments.
             </p>
           </div>
@@ -62,7 +62,7 @@ export default function Home() {
                 <div key={l}><dt className="text-2xl font-semibold text-white">{v}</dt><dd className="text-xs text-ink-400">{l}</dd></div>
               ))}
             </dl>
-            <p className="mt-4 text-[11px] text-ink-400">Annual FDIC data are observations as of June 30; ORBIT does not claim real-time deposit data.</p>
+            <p className="mt-4 text-[11px] text-ink-400">Annual FDIC data are observations as of June 30; NEXUS does not claim real-time deposit data.</p>
           </div>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function Home() {
             Credit-union coverage requires NCUA data and is a planned, separately validated extension.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {USES.map(([t, b]) => (
-              <div key={t} className="flex gap-3"><span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-orbit-teal" aria-hidden="true" />
+              <div key={t} className="flex gap-3"><span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-nexus-teal" aria-hidden="true" />
                 <div><h3 className="font-medium text-white">{t}</h3><p className="text-sm text-ink-300">{b}</p></div></div>
             ))}
           </div>
@@ -104,12 +104,12 @@ export default function Home() {
             Every solution is re-checked on the full-resolution simulator.</p></div>
         </div>
         <p className="mt-6 text-xs text-ink-400">Research foundations include KnowSite (Liu et al., 2023), Region2Vec (Luo et al., 2022), HUGAT (Kim &amp; Yoon, 2025), Hopmans (1986) and Zhang &amp; Rushton (2008).
-          ORBIT is an original implementation; those papers' results are not claimed to reproduce here.</p>
+          NEXUS is an original implementation; those papers' results are not claimed to reproduce here.</p>
       </section>
 
       <footer className="border-t border-ink-800">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-xs text-ink-400 md:flex-row md:justify-between">
-          <span>© 2026 NNETS LLC. ORBIT is a research and decision-support prototype.</span>
+          <span>© 2026 NNETS LLC. NEXUS is a research and decision-support prototype.</span>
           <span>Demo inquiries: a contact workflow is not yet configured for this prototype.</span>
         </div>
       </footer>

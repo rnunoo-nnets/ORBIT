@@ -15,7 +15,7 @@ const TABS = [["overview", "Overview"], ["geo", "Geo"], ["candidates", "Candidat
 export type Tab = typeof TABS[number][0];
 const LOG_LAYERS = new Set(["population", "households", "wac_jobs", "rac_jobs", "business_activity", "dep_k0", "demand_potential_k", "potential_y3_k", "standalone_capture_k"]);
 
-export default function OrbitApp() {
+export default function NexusApp() {
   const [tab, setTab] = useState<Tab>("overview");
   const [banks, setBanks] = useState<any[]>([]);
   const [cert, setCert] = useState<number | null>(3603);
@@ -96,7 +96,7 @@ export default function OrbitApp() {
   return (
     <div className="flex h-screen flex-col">
       <header className="flex flex-wrap items-center gap-3 border-b border-ink-800 bg-ink-950 px-4 py-2">
-        <Link href="/" aria-label="ORBIT home"><Wordmark /></Link>
+        <Link href="/" aria-label="NEXUS home"><Wordmark /></Link>
         <nav className="ml-2 flex flex-wrap gap-1" aria-label="Modules" role="tablist">
           {TABS.map(([k, l]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); if (k !== "optimize" && k !== "twin") setMarkers([]); }}
@@ -131,12 +131,12 @@ export default function OrbitApp() {
                    onView={(bbox, zoom) => setView({ bbox, zoom })} />
           <div className="card absolute bottom-3 left-3 z-10 w-72 p-2 text-[11px] shadow-lg" aria-label="Legend">
             <div className="flex items-center justify-between"><span className="font-medium text-ink-200">{overrideHex?.label ?? layers[layer]?.label ?? layer}</span>
-              {overrideHex && <button className="text-orbit-electric underline" onClick={() => setOverrideHex(null)}>clear</button>}</div>
+              {overrideHex && <button className="text-nexus-electric underline" onClick={() => setOverrideHex(null)}>clear</button>}</div>
             <div className="mt-1 h-2 rounded" style={{ background: `linear-gradient(90deg, ${[0, .2, .4, .6, .8, 1].map((t) => `rgb(${ramp(t).join(",")})`).join(",")})` }} />
             <div className="mt-0.5 flex justify-between text-ink-400"><span>{P.fmtVal(domain[0], layer)}</span><span>H3 res {overrideHex ? 9 : res}{LOG_LAYERS.has(layer) || overrideHex ? " · log" : ""}</span><span>{P.fmtVal(domain[1], layer)}</span></div>
             {!overrideHex && layers[layer] && <div className="mt-1"><span className={`badge-${P.statusClass(layers[layer].status)}`}>{layers[layer].status.replace(/_/g, " ")}</span></div>}
             <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-ink-400">
-              <span><span className="inline-block h-2 w-2 rounded-full bg-orbit-electric" /> {bank ? "selected bank" : "branches"}</span>
+              <span><span className="inline-block h-2 w-2 rounded-full bg-nexus-electric" /> {bank ? "selected bank" : "branches"}</span>
               <span><span className="inline-block h-2 w-2 rounded-full bg-slate-300" /> other FDIC branches</span>
               <span className="text-emerald-400">+ open</span><span className="text-rose-400">× close</span><span className="text-sky-400">R relocate</span><span className="text-pink-400">C competitor</span>
             </div>

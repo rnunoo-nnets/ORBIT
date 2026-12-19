@@ -1,4 +1,4 @@
-const API = process.env.ORBIT_API_ORIGIN || "http://127.0.0.1:8000";
+const API = process.env.NEXUS_API_ORIGIN || "http://127.0.0.1:8000";
 /** @type {import('next').NextConfig} */
 export default {
   reactStrictMode: true,

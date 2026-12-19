@@ -1,18 +1,19 @@
+name: nexus
 services:
   api:
     build: { context: ., dockerfile: backend/Dockerfile, secrets: [ca] }
     environment:
-      ORBIT_CORS: "http://localhost:3000"
-    volumes: ["orbit_state:/srv/orbit/state"]
+      NEXUS_CORS: "http://localhost:3000"
+    volumes: ["nexus_state:/srv/nexus/state"]
     ports: ["8000:8000"]
   web:
-    build: { context: ./frontend, args: { ORBIT_API_ORIGIN: "http://api:8000" }, secrets: [ca] }
+    build: { context: ./frontend, args: { NEXUS_API_ORIGIN: "http://api:8000" }, secrets: [ca] }
     environment:
-      ORBIT_API_ORIGIN: "http://api:8000"
+      NEXUS_API_ORIGIN: "http://api:8000"
     ports: ["3000:3000"]
     depends_on: [api]
 volumes:
-  orbit_state: {}
+  nexus_state: {}
 secrets:
   ca:
-    file: ${ORBIT_BUILD_CA:-./deployment/no-extra-ca.pem}
+    file: ${NEXUS_BUILD_CA:-./deployment/no-extra-ca.pem}

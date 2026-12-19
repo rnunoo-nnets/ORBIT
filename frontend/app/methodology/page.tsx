@@ -6,7 +6,7 @@ const S = ({ id, t, children }: { id: string; t: string; children: React.ReactNo
 );
 const M = ({ children }: { children: React.ReactNode }) => <pre className="overflow-x-auto rounded-lg border border-ink-700 bg-ink-900 p-3 text-xs text-ink-200">{children}</pre>;
 
-export const metadata = { title: "ORBIT methodology and data catalog" };
+export const metadata = { title: "NEXUS methodology and data catalog" };
 
 export default function Methodology() {
   return (
@@ -16,7 +16,7 @@ export default function Methodology() {
       </header>
       <article className="mx-auto max-w-4xl px-5 py-10">
         <h1 className="text-3xl font-semibold text-white">Methodology and data catalog</h1>
-        <p className="mt-3 text-sm text-amber-200">ORBIT is an independent public-data research and decision-support prototype by NNETS LLC. It is not an official product of any bank and uses no confidential or employer data.
+        <p className="mt-3 text-sm text-amber-200">NEXUS is an independent public-data research and decision-support prototype by NNETS LLC. It is not an official product of any bank and uses no confidential or employer data.
           Every number in the app is labeled as observed, derived, modeled, forecast, simulated or assumption.</p>
 
         <S id="data" t="1. Data sources">
@@ -27,7 +27,7 @@ export default function Methodology() {
             <tr><td>Census cartographic counties</td><td>2023</td><td>county polygon</td><td>study-area polyfill</td></tr>
             <tr><td>OpenStreetMap, County Business Patterns</td><td>not ingested</td><td>-</td><td>planned; OSM download host was unreachable from the build environment</td></tr>
           </tbody></table>
-          <p>FDIC SOD reports branch-booked deposits once a year. It does not contain customer residence, visits, transactions, account production, consumer/business splits, square footage or profitability, and ORBIT never presents those as observed.
+          <p>FDIC SOD reports branch-booked deposits once a year. It does not contain customer residence, visits, transactions, account production, consumer/business splits, square footage or profitability, and NEXUS never presents those as observed.
             It covers FDIC-insured institutions only; credit unions (NCUA) are a future, separately validated extension. Branches whose deposits exceed the market's 99.5th percentile are flagged as likely booking offices and excluded from training labels.
             Missing coordinates (179 branch-years) are filled from the same FDIC branch number in the nearest year and flagged; 21 rows without any coordinate are dropped.</p>
         </S>
@@ -61,7 +61,7 @@ export default function Methodology() {
           <p>Targets: log1p deposits. Existing branches predict the market-relative change versus origin deposits; end-to-end forecasts add the trailing 5-year market growth known at origin. Splits: train labels ≤ 2020; 2021 labels for early stopping,
             model selection and split-conformal 80% intervals; test origin 2021 with labels 2022-2026 (out-of-time), plus 20% of H3 res-6 areas held out with a buffer ring (spatial). De novo test cohorts opened 2022-2026.</p>
           <p>Benchmarks: naive persistence, trailing market growth, GLM, GLM with spatial lags, XGBoost, XGBoost with graph embeddings, GraphSAGE and HeteroGNN. Metrics: MAE, RMSE, WAPE, bias, R² on the log scale, interval coverage, Moran's I of residuals, ablations and TreeSHAP.
-            Results are in ORBIT Monitor. On the out-of-time window, dollar-weighted WAPE favors naive persistence among the tabular models; the HeteroGNN has the lowest WAPE of the learned models and, given realized market growth, beats persistence.
+            Results are in NEXUS Monitor. On the out-of-time window, dollar-weighted WAPE favors naive persistence among the tabular models; the HeteroGNN has the lowest WAPE of the learned models and, given realized market growth, beats persistence.
             New-branch forecasts are weak (sparse cohorts); intervals are wide and coverage is below nominal for some models.</p>
         </S>
 
@@ -103,7 +103,7 @@ s.t. c_i t_i + Σ_j a_ij w_ij = 1                                 ∀ i
         <S id="refs" t="9. Research foundations">
           <p>KnowSite (Liu et al., 2023, doi:10.1145/3589132.3625640); Lan et al. (2022, doi:10.3390/rs14153579); Zhang et al. (2020, doi:10.24963/ijcai.2020/611); Region2Vec (Luo et al., 2022, doi:10.1145/3511808.3557720);
             HUGAT (Kim &amp; Yoon, 2025, doi:10.1109/ACCESS.2025.3577202); Hierarchical Graph Infomax (Huang et al., 2023); Chen &amp; Strathearn (2020, doi:10.34989/swp-2020-4); Baldassarre et al. (2024, doi:10.1016/j.eswa.2023.122294);
-            Zhang &amp; Rushton (2008, doi:10.1016/j.cor.2006.03.002); Hopmans (1986, doi:10.1016/0377-2217(86)90066-4). ORBIT does not claim these papers' results reproduce here.</p>
+            Zhang &amp; Rushton (2008, doi:10.1016/j.cor.2006.03.002); Hopmans (1986, doi:10.1016/0377-2217(86)90066-4). NEXUS does not claim these papers' results reproduce here.</p>
         </S>
       </article>
     </main>

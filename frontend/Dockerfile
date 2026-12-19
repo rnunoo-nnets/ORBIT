@@ -4,8 +4,8 @@ WORKDIR /srv/web
 COPY package.json package-lock.json ./
 RUN --mount=type=secret,id=ca,required=false sh -c 'if [ -s /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca; fi; npm ci'
 COPY . .
-ARG ORBIT_API_ORIGIN=http://api:8000
-ENV ORBIT_API_ORIGIN=$ORBIT_API_ORIGIN
+ARG NEXUS_API_ORIGIN=http://api:8000
+ENV NEXUS_API_ORIGIN=$NEXUS_API_ORIGIN
 RUN npx next build
 
 FROM node:22-slim

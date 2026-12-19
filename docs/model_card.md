@@ -1,4 +1,4 @@
-# Model card: ORBIT forecasters (Chicago slice, v0.1, 2026-12-18)
+# Model card: NEXUS forecasters (Chicago slice, v0.1, 2026-12-18)
 
 **Intended use**: research and decision support for branch network planning; requires independent model review before commercial use.
 **Not for**: automated investment approval, credit decisions, or any use involving individuals.
@@ -16,4 +16,4 @@
 | Explainability | TreeSHAP (XGBoost pred_contribs) for candidate forecasts; relation gate weights reported but not interpreted causally |
 | Fairness | aggregate geography only, no protected attributes; access monitored via coverage constraints |
 
-Full metrics: `artifacts/models/metrics_*.json`, `/api/models/metrics`, ORBIT Monitor.
+Full metrics: `artifacts/models/metrics_*.json`, `/api/models/metrics`, NEXUS Monitor.

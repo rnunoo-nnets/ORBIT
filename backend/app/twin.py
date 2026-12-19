@@ -1,4 +1,4 @@
-"""ORBIT Twin: scenario networks, Huff re-allocation, economics, seeded Monte Carlo, and comparisons."""
+"""NEXUS Twin: scenario networks, Huff re-allocation, economics, seeded Monte Carlo, and comparisons."""
 import math
 import numpy as np
 import polars as pl

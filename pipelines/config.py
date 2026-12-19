@@ -1,4 +1,4 @@
-"""Study-area and source configuration for the ORBIT Chicago vertical slice."""
+"""Study-area and source configuration for the NEXUS Chicago vertical slice."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

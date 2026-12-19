@@ -1,4 +1,4 @@
-"""ORBIT API (FastAPI). Read-mostly analytics over versioned artifacts + bounded simulation/optimization jobs."""
+"""NEXUS API (FastAPI). Read-mostly analytics over versioned artifacts + bounded simulation/optimization jobs."""
 import json, os, time
 from collections import defaultdict, deque
 from typing import Literal, Optional
@@ -13,10 +13,10 @@ from pydantic import BaseModel, Field, field_validator
 from .store import Store, LAYERS, MODELS, MARKET_ID, MARKET_NAME, COUNTIES, FORMATS, safe_float
 from . import jobs, scenarios, twin, copilot
 
-app = FastAPI(title="ORBIT API", version="0.1.0",
-              description="ORBIT by NNETS LLC: independent public-data research prototype. Observed (FDIC/Census) data, model forecasts and "
+app = FastAPI(title="NEXUS API", version="0.1.0",
+              description="NEXUS by NNETS LLC: independent public-data research prototype. Observed (FDIC/Census) data, model forecasts and "
                           "simulations are labeled separately. Not an official product of any bank.")
-app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("ORBIT_CORS", "*").split(","), allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("NEXUS_CORS", "*").split(","), allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["*"])
 
 _hits = defaultdict(deque)
 RATE = {"POST": (30, 60.0)}  # max 30 POSTs per 60 s per client

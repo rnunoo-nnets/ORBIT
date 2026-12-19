@@ -1,3 +1,3 @@
-import OrbitApp from "@/components/OrbitApp";
-export const metadata = { title: "ORBIT demo: Chicago metro" };
-export default function Page() { return <OrbitApp />; }
+import NexusApp from "@/components/NexusApp";
+export const metadata = { title: "NEXUS demo: Chicago metro" };
+export default function Page() { return <NexusApp />; }

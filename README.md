@@ -1,8 +1,8 @@
-# ORBIT by NNETS LLC
+# NEXUS by NNETS LLC
 
-**Operational & Real-Time Branch Intelligence Twin.** *Intelligence for every location. Strategy for every network.*
+**Network and Experience Unified Simulation.** *Intelligence for every location. Strategy for every network.*
 
-ORBIT is an independent, public-data geospatial decision-support prototype for bank branch networks. This repository contains a
+NEXUS is an independent, public-data geospatial decision-support prototype for bank branch networks. This repository contains a
 working **Chicago metro vertical slice** (13 Illinois and Indiana counties of CBSA 16980): data pipelines, H3 resolution-9 features,
 graph neural networks, benchmark forecasters, a Huff spatial-interaction simulator, HiGHS mixed-integer optimization, a FastAPI backend,
 and a Next.js marketing site plus analytics app.
@@ -63,7 +63,7 @@ scripts/run_pipeline.sh            # downloads public data, builds features, tra
 ```
 
 Or with Docker (artifacts must exist first): `docker compose up --build` → web on :3000, API on :8000 (OpenAPI docs at `/docs`).
-Behind a TLS-inspecting proxy, pass its CA as a build secret: `ORBIT_BUILD_CA=/path/ca.pem docker compose build`.
+Behind a TLS-inspecting proxy, pass its CA as a build secret: `NEXUS_BUILD_CA=/path/ca.pem docker compose build`.
 
 Browser tests: `cd frontend && CHROME_PATH=/usr/bin/google-chrome npx playwright test`. Python tests: `.venv/bin/python -m pytest -q tests`.
 

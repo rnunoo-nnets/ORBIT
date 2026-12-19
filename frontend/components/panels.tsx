@@ -5,7 +5,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, ComposedChart, Legend, L
 import { api, money, num, pct, post } from "@/lib/api";
 import { Badge } from "@/components/Logo";
 import type { Hex, Marker } from "@/components/MapView";
-import type { Intervention, Tab } from "@/components/OrbitApp";
+import type { Intervention, Tab } from "@/components/NexusApp";
 
 export type Ctx = {
   cert: number | null; setCert: (c: number | null) => void; bank: any; banks: any[]; setTab: (t: Tab) => void; setCell: (h: string | null) => void;
@@ -101,7 +101,7 @@ export function Geo({ ctx }: { ctx: Ctx }) {
   const f = ctx.branchFilter;
   return (
     <div className="space-y-4">
-      <H t="ORBIT Geo: market intelligence" />
+      <H t="NEXUS Geo: market intelligence" />
       <div>
         <label className="label" htmlFor="layer">Map layer</label>
         <select id="layer" className="input mt-1" value={ctx.layer} onChange={(e) => { ctx.setOverrideHex(null); ctx.setLayer(e.target.value); }}>
@@ -155,7 +155,7 @@ export function CellDetail({ h3, onClose, ctx }: { h3: string; onClose: () => vo
             <XAxis dataKey="y" tick={AX} /><YAxis tick={AX} unit="M" /><Bar dataKey="v" fill="#8b5cf6" /></BarChart></ResponsiveContainer></div>
           <p>Year 3: {money(d.site_forecast.y3_k)} (80%: {money(d.site_forecast.y3_lo80_k)} to {money(d.site_forecast.y3_hi80_k)}) · model {d.site_forecast.model}</p>
           <p>Modeled standalone Huff capture {money(d.site_forecast.standalone_capture_k)} <Badge s="modeled" /></p>
-          <p className="text-[10px] text-ink-400">Forecast and allocation are different methods; ORBIT reports both and never adds them.</p></section>)}
+          <p className="text-[10px] text-ink-400">Forecast and allocation are different methods; NEXUS reports both and never adds them.</p></section>)}
         {d.explanation && (<section><b className="text-ink-200">Why (TreeSHAP, year 3)</b>
           <ul className="mt-1 space-y-0.5">{d.explanation.top_features.map((t: any) => <li key={t.feature} className="flex justify-between"><span>{t.feature} = {t.value.toFixed(2)}</span><span className={t.shap >= 0 ? "text-emerald-400" : "text-rose-400"}>{t.shap >= 0 ? "+" : ""}{t.shap.toFixed(3)}</span></li>)}
             <li className="flex justify-between"><span>graph embedding (64 dims, total)</span><span>{d.explanation.shap_graph_embedding_total.toFixed(3)}</span></li></ul>
@@ -241,10 +241,10 @@ export function Candidates({ ctx }: { ctx: Ctx }) {
         <thead><tr><th>Cell</th><th>Y3 forecast (80%)</th><th>Standalone</th><th>Comp. ~1km</th><th>Net incr.</th><th></th></tr></thead>
         <tbody>{d.items.map((c: any) => (
           <tr key={c.h3} className="hover:bg-ink-800">
-            <td><button className="font-mono text-[10px] text-orbit-electric underline" onClick={() => ctx.setCell(c.h3)}>{c.h3}</button></td>
+            <td><button className="font-mono text-[10px] text-nexus-electric underline" onClick={() => ctx.setCell(c.h3)}>{c.h3}</button></td>
             <td>{money(c.y3_k)}<div className="text-[10px] text-ink-400">{money(c.y3_lo80_k ?? c.y3_lo80_k_bank)}–{money(c.y3_hi80_k ?? c.y3_hi80_k_bank)}</div></td>
             <td>{money(c.standalone_capture_k)}</td><td>{num(c.br_k3)}</td>
-            <td>{evals[c.h3]?.loading ? "…" : evals[c.h3]?.error ? "err" : evals[c.h3] ? <span title={`gross ${money(evals[c.h3].gross_k)}; same-bank ${money(evals[c.h3].same_bank_redistribution_k)}; NPV ${money(evals[c.h3].npv_k)}`}>{money(evals[c.h3].net_incremental_k)}</span> : <button className="text-orbit-electric underline" onClick={() => evaluate(c.h3)}>compute</button>}</td>
+            <td>{evals[c.h3]?.loading ? "…" : evals[c.h3]?.error ? "err" : evals[c.h3] ? <span title={`gross ${money(evals[c.h3].gross_k)}; same-bank ${money(evals[c.h3].same_bank_redistribution_k)}; NPV ${money(evals[c.h3].npv_k)}`}>{money(evals[c.h3].net_incremental_k)}</span> : <button className="text-nexus-electric underline" onClick={() => evaluate(c.h3)}>compute</button>}</td>
             <td className="whitespace-nowrap"><button className="text-emerald-400" title="Add to Twin scenario" onClick={() => ctx.setInterventions((x: Intervention[]) => [...x, { type: "open", h3: c.h3, format: "traditional" }])}>+ scenario</button>{" "}
               <button className="text-rose-400" title="Exclude from optimization" onClick={() => ctx.setExcluded((x: string[]) => [...x, c.h3])}>exclude</button></td>
           </tr>))}</tbody></table>
@@ -288,13 +288,13 @@ export function Optimize({ ctx }: { ctx: Ctx }) {
     if (!res) return;
     const blob = kind === "json" ? new Blob([JSON.stringify(res, null, 2)], { type: "application/json" })
       : new Blob([["action,format,h3,lat,lon,branch_id,milp_modeled_deposits_k", ...res.decisions.map((d: any) => [d.action, d.format, d.h3, d.lat, d.lon, d.branch_id ?? "", d.milp_modeled_deposits_k ?? ""].join(","))].join("\n")], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `orbit_optimization_${job?.job_id}.${kind}`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `nexus_optimization_${job?.job_id}.${kind}`; a.click();
   };
   const F = ({ k, l, step, w }: any) => <label className={`text-xs ${w || ""}`}>{l}<input className="input" type="number" step={step || "any"} value={p[k]} onChange={(e) => set(k, e.target.value)} /></label>;
   const pe = res?.post_evaluation;
   return (
     <div className="space-y-3">
-      <H t="ORBIT Optimize: network MILP" s={<Badge s="modeled" />} />
+      <H t="NEXUS Optimize: network MILP" s={<Badge s="modeled" />} />
       <p className="text-[11px] text-ink-400">{ctx.bank ? `${ctx.bank.bank_name}: ${ctx.bank.branches} branches in market.` : "Select an institution."} Solved with HiGHS on res-7 (choice) or res-8 (capacitated) demand points, then re-evaluated on the res-9 simulator.</p>
       <fieldset className="card grid grid-cols-2 gap-2 p-3">
         <legend className="label px-1">Scope and objective</legend>
@@ -372,7 +372,7 @@ export function Twin({ ctx, selectedBranch }: { ctx: Ctx; selectedBranch: number
   const a = result?.allocation; const ec = result?.economics;
   return (
     <div className="space-y-3 text-xs">
-      <H t="ORBIT Twin: scenario simulation" s={<><Badge s="modeled" /><Badge s="simulated" /></>} />
+      <H t="NEXUS Twin: scenario simulation" s={<><Badge s="modeled" /><Badge s="simulated" /></>} />
       <p className="text-[11px] text-ink-400">Click the map to propose a branch in a cell. Click a branch to close, relocate or resize it. {ctx.bank ? `Focal institution: ${ctx.bank.bank_name}.` : "Select an institution."}</p>
       {br && (<div className="card p-2"><b>{br.bank_name}</b> #{br.branch_id} · {money(br.deposits_k)}
         <div className="mt-1 flex flex-wrap gap-1">
@@ -380,7 +380,7 @@ export function Twin({ ctx, selectedBranch }: { ctx: Ctx; selectedBranch: number
           <button className="btn-ghost" onClick={() => ctx.setInterventions((x: Intervention[]) => [...x, { type: "relocate", branch_id: br.branch_id, format: "traditional" }])} disabled={br.cert !== ctx.cert}>Relocate (then click target cell)</button>
           <button className="btn-ghost" onClick={() => ctx.setInterventions((x: Intervention[]) => [...x, { type: "resize", branch_id: br.branch_id, format: "small_format" }])} disabled={br.cert !== ctx.cert}>Resize to small format</button>
         </div>{br.cert !== ctx.cert && <p className="mt-1 text-amber-300">This branch belongs to another institution; only the focal institution's branches can be changed.</p>}</div>)}
-      <div className="card p-2"><div className="mb-1 flex items-center justify-between"><b>Interventions ({ivs.length})</b><button className="text-orbit-electric underline" onClick={() => ctx.setInterventions([])}>clear</button></div>
+      <div className="card p-2"><div className="mb-1 flex items-center justify-between"><b>Interventions ({ivs.length})</b><button className="text-nexus-electric underline" onClick={() => ctx.setInterventions([])}>clear</button></div>
         {ivs.length === 0 && <p className="text-ink-400">None yet.</p>}
         <ul className="space-y-1">{ivs.map((iv, i) => (<li key={i} className="flex items-center gap-1">
           <span className="w-24 font-medium">{iv.type.replace("_", " ")}</span><span className="flex-1 truncate font-mono text-[10px]">{iv.h3 || (iv.branch_id ? `#${iv.branch_id}` : "")}{iv.to_h3 ? ` → ${iv.to_h3}` : iv.type === "relocate" ? " → click map" : ""}</span>
@@ -411,7 +411,7 @@ export function Twin({ ctx, selectedBranch }: { ctx: Ctx; selectedBranch: number
         <table className="tbl w-full"><tbody>{list.map((s) => (<tr key={s.id}>
           <td><input type="checkbox" aria-label={`compare ${s.name}`} checked={cmp.includes(s.id)} onChange={(e) => setCmp((c) => (e.target.checked ? [...c, s.id].slice(-3) : c.filter((x) => x !== s.id)))} /></td>
           <td>{s.name} <span className="text-ink-400">v{s.version}</span></td><td>{s.spec.interventions.length} changes</td>
-          <td className="whitespace-nowrap"><button className="text-orbit-electric underline" onClick={() => load(s.id)}>load</button>{" "}
+          <td className="whitespace-nowrap"><button className="text-nexus-electric underline" onClick={() => load(s.id)}>load</button>{" "}
             <button className="underline" onClick={async () => { await post(`/scenarios/${s.id}/duplicate`, {}); refresh(); }}>dup</button>{" "}
             <button className="text-rose-300 underline" onClick={async () => { await api(`/scenarios/${s.id}`, { method: "DELETE" }); refresh(); }}>del</button></td></tr>))}</tbody></table>
         {list.length === 0 && <p className="text-ink-400">No saved scenarios.</p>}</div>
@@ -444,12 +444,12 @@ export function Monitor() {
   const colors = ["#38bdf8", "#94a3b8", "#14b8a6", "#22c55e", "#f59e0b", "#a78bfa", "#f472b6", "#ef4444"];
   return (
     <div className="space-y-3 text-xs">
-      <H t="ORBIT Monitor: validation and governance" />
+      <H t="NEXUS Monitor: validation and governance" />
       <div className="card p-2"><b>Existing-branch forecasts</b> (test: origin 2021 → 2022-2026; {m.baselines.split_sizes.existing.test_oot} out-of-time, {m.baselines.split_sizes.existing.test_spatial} spatial-holdout rows)
         <div className="overflow-x-auto"><table className="tbl mt-1 w-full"><thead><tr><th>Model</th><th>WAPE OOT</th><th>WAPE OOT, realized mkt</th><th>WAPE spatial</th><th>R² log</th><th>80% cov.</th><th>Bias</th></tr></thead>
           <tbody>{rows.map((r) => <tr key={r.name}><td>{r.name}</td><td>{f3(r.test_oot?.overall.wape)}</td><td>{f3(r.test_oot_oracle_market?.overall.wape)}</td><td>{f3(r.test_spatial?.overall.wape)}</td>
             <td>{f3(r.test_oot?.overall.r2_log)}</td><td>{pct(r.test_oot?.overall.coverage_80, 0)}</td><td>{pct(r.test_oot?.overall.bias_pct, 1)}</td></tr>)}</tbody></table></div>
-        <p className="mt-1 text-[10px] text-ink-400">Production scorer chosen on 2021 validation only: {ex._selected_by_validation}. On this test window, naive persistence has the lowest dollar-weighted WAPE; ORBIT reports that rather than hiding it.</p></div>
+        <p className="mt-1 text-[10px] text-ink-400">Production scorer chosen on 2021 validation only: {ex._selected_by_validation}. On this test window, naive persistence has the lowest dollar-weighted WAPE; NEXUS reports that rather than hiding it.</p></div>
       <div className="card p-2"><b>WAPE by horizon (out-of-time)</b><div className="h-40"><ResponsiveContainer><LineChart data={hz} margin={{ left: -20 }}><CartesianGrid stroke="#1b2944" /><XAxis dataKey="h" tick={AX} /><YAxis tick={AX} />
         <Tooltip contentStyle={{ background: "#0e1729", border: "1px solid #2a3b5c" }} />{rows.map((r, i) => <Line key={r.name} dataKey={r.name} stroke={colors[i % colors.length]} dot={false} />)}<Legend wrapperStyle={{ fontSize: 9 }} /></LineChart></ResponsiveContainer></div></div>
       <div className="card p-2"><b>New-branch (de novo) forecasts</b>: {m.baselines.split_sizes.new.train} training rows; test cohorts 2022-2026, {m.baselines.split_sizes.new.test_cohorts_2022plus} rows. Sparse cohort: treat with caution.
@@ -484,8 +484,8 @@ export function Copilot({ ctx }: { ctx: Ctx }) {
     "Which branches are potentially cannibalized by this scenario?", "Explain why 892664cdbdbffff is promising and how confident the forecast is", "How accurate are the models?"];
   return (
     <div className="flex h-full flex-col text-xs">
-      <H t="ORBIT Copilot" />
-      <p className="mb-2 rounded border border-ink-700 p-2 text-[11px] text-ink-300">Deterministic, data-grounded assistant. No large language model is connected in this deployment. It calls a fixed set of read-only ORBIT tools and never runs arbitrary queries or saves changes.</p>
+      <H t="NEXUS Copilot" />
+      <p className="mb-2 rounded border border-ink-700 p-2 text-[11px] text-ink-300">Deterministic, data-grounded assistant. No large language model is connected in this deployment. It calls a fixed set of read-only NEXUS tools and never runs arbitrary queries or saves changes.</p>
       <div className="flex flex-wrap gap-1">{ex.map((e) => <button key={e} className="rounded border border-ink-600 px-2 py-0.5 text-left text-[11px] hover:bg-ink-800" onClick={() => ask(e)}>{e}</button>)}</div>
       <div className="mt-2 flex-1 space-y-2 overflow-y-auto" aria-live="polite">
         {msgs.map((m, i) => (<div key={i}><div className="ml-8 rounded-lg bg-ink-700 p-2 text-white">{m.q}</div>

@@ -2,7 +2,7 @@
 import json, os, sqlite3, threading, time, uuid
 from pathlib import Path
 
-DB = Path(os.environ.get("ORBIT_DB", Path(__file__).resolve().parents[2] / "artifacts" / "orbit_demo.sqlite"))
+DB = Path(os.environ.get("NEXUS_DB", Path(__file__).resolve().parents[2] / "artifacts" / "nexus_demo.sqlite"))
 WORKSPACE = "demo"
 _lock = threading.Lock()
 
